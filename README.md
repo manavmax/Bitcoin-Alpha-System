@@ -191,3 +191,11 @@ No license has been selected yet.
 
 **Colophon.** Manav Sharma, first author, IEEE ICIPTM 2026. If something here doesn't match the
 code, open an issue - this file should describe what's actually running, not what's aspirational.
+
+Copyright (c) 2026 Manav Sharma
+
+All rights reserved.
+
+This source code is proprietary and confidential. Unauthorized copying, 
+modification, distribution, or use of this software, via any medium, 
+is strictly prohibited without the express written permission of the copyright holder.
