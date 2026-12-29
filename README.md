@@ -39,12 +39,12 @@ champion/challenger harness to compare candidate models honestly against each ot
 ```mermaid
 flowchart TD
     subgraph Signals["Eight independent signal modules"]
-        M1[Price Dynamics]
-        M2[Volatility / Risk]
-        M3[Derivatives Flow]
-        M4[On-Chain Fundamentals]
-        M5[Sentiment / Narrative]
-        M6[Macro / Liquidity]
+        M1
+        M2
+        M3
+        M4
+        M5
+        M6
     end
     Signals --> M7[Master Ensemble]
     M7 --> M8[Meta-Classifier]
@@ -58,22 +58,6 @@ flowchart TD
 The meta-classifier's job is narrower than "predict the price" — its actual output is closer to
 *is this a regime where a directional bet is even justified*, which is the abstention mechanic
 the published paper is built around.
-
-## The eight signal modules
-
-| Module | Folder | What it evaluates |
-|---|---|---|
-| 01 | `model_1_price_dynamics` | Price action and momentum structure |
-| 02 | `model_2_volatility_risk` | Volatility regime and risk conditions |
-| 03 | `model_3_derivatives_flow` | Futures/options positioning and derivatives-market flow |
-| 04 | `model_4_onchain_fundamentals` | On-chain activity — transaction volume, miner behavior, network usage |
-| 05 | `model_5_sentiment_narrative` | Sentiment and narrative signals around the asset |
-| 06 | `model_6_macro_liquidity` | Broader macro and liquidity conditions |
-| 07 | `model7_master_ensemble` | Combines all six signal modules into a unified view |
-| 08 | `model8_meta_classifier` | Decides regime and confidence; gates whether a trade is justified at all |
-
-Each module is independently swappable — the ensemble layer is what makes this a system rather
-than six unrelated scripts.
 
 ## Champion / challenger
 
@@ -137,15 +121,6 @@ Formalizes latent market-regime identification through unsupervised temporal clu
 with a meta-learned classifier that abstains from trading when regime confidence is low rather
 than forcing a directional guess. This repository is the applied implementation of that paper.
 
-## Quick start
-
-```bash
-git clone https://github.com/manavmax/Bitcoin-Alpha-System
-cd Bitcoin-Alpha-System
-pip install -r requirements.txt
-
-python run_daily_pipeline.py
-```
 
 <details>
 <summary>Running an individual signal module in isolation</summary>
